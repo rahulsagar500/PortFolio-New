@@ -162,7 +162,7 @@ function Hero(){
             <a href={DATA.links.resume} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 text-white hover:shadow-glow">
               <ExternalLink className="w-4 h-4"/> View Resume
             </a>
-            <a href={`mailto:${DATA.email}`} className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border hover:bg-gray-50">
+            <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(DATA.email)}`} className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border hover:bg-gray-50" target="_blank" rel="noreferrer">
               <Mail className="w-4 h-4"/> Email
             </a>
           </div>
