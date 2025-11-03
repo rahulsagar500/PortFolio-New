@@ -1,0 +1,13 @@
+# Build output
+dist/
+
+# Node
+node_modules/
+
+# Local env files (keep secrets out of git)
+.env
+.env.local
+.env.*.local
+
+# Vercel
+.vercel/

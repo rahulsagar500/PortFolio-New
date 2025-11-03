@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand: 59 130 246; /* tailwind blue-500 */
+}
+.gradient {
+  background: radial-gradient(600px circle at 0% 0%, rgba(var(--brand) / 0.08), transparent 40%),
+              radial-gradient(600px circle at 100% 0%, rgba(var(--brand) / 0.08), transparent 40%);
+}
+
+/* (Reverted) Keep light background; gradient helper remains for hero */
+
+/* Skills marquee */
+.ticker {
+  overflow: hidden;
+  padding: 0.75rem 0.5rem; /* approx py-3 px-2 */
+  /* glassy, borderless surface */
+  background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.45));
+  backdrop-filter: blur(6px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+  /* soft left/right edge fade */
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+.ticker__track {
+  display: inline-flex;
+  gap: 0.75rem; /* gap-3 */
+  white-space: nowrap;
+  width: max-content;
+  transform: translateX(-50%);
+  animation: ticker-right 25s linear infinite;
+}
+.ticker__track:hover { animation-play-state: paused; }
+
+@keyframes ticker-right {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
